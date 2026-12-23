@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/projectile.gd" id="1_projectile"]
+[ext_resource type="Texture2D" path="res://assets/sprites/projectile_tesla_orb_sheet.png" id="2_orb"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_proj"]
+radius = 8.0
+
+[node name="Projectile" type="Area2D"]
+z_index = 5
+script = ExtResource("1_projectile")
+
+[node name="Visuals" type="Node2D" parent="."]
+
+[node name="Sprite" type="Sprite2D" parent="Visuals"]
+texture_filter = 4
+scale = Vector2(0.048, 0.048)
+texture = ExtResource("2_orb")
+offset = Vector2(-138, 0)
+hframes = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_proj")

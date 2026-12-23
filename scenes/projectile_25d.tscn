@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/projectile_25d.gd" id="1_proj25d"]
+[ext_resource type="Texture2D" path="res://assets/sprites/projectile_tesla_orb_sheet.png" id="2_orb"]
+
+[node name="Projectile25D" type="Node3D"]
+script = ExtResource("1_proj25d")
+
+[node name="Sprite3D" type="Sprite3D" parent="."]
+pixel_size = 0.00052
+texture_filter = 4
+texture = ExtResource("2_orb")
+hframes = 4
+
+[node name="OrbLight" type="OmniLight3D" parent="."]
+light_color = Color(0.45, 0.94, 1, 1)
+light_energy = 1.6
+omni_range = 1.8
+omni_attenuation = 1.6

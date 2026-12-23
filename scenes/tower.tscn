@@ -1,0 +1,92 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/tower.gd" id="1_tower"]
+[ext_resource type="Texture2D" path="res://assets/sprites/tower_tesla_base.png" id="2_base"]
+[ext_resource type="Texture2D" path="res://assets/sprites/tower_tesla_head_8dir_sheet.png" id="3_head"]
+[ext_resource type="Texture2D" path="res://assets/sprites/tower_tesla_arcs_sheet.png" id="4_arcs"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_arcs_add"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_tesla_light"]
+offsets = PackedFloat32Array(0, 0.45, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.4, 0.9, 1, 0.35, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_tesla_light"]
+gradient = SubResource("Gradient_tesla_light")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_range"]
+radius = 240.0
+
+[node name="Tower" type="Node2D"]
+script = ExtResource("1_tower")
+
+[node name="Visuals" type="Node2D" parent="."]
+
+[node name="ShadowRoot" type="Node2D" parent="Visuals"]
+z_index = -1
+position = Vector2(6, 5)
+scale = Vector2(1, 0.38)
+skew = 0.5
+
+[node name="ShadowSprite" type="Sprite2D" parent="Visuals/ShadowRoot"]
+texture_filter = 4
+modulate = Color(0.05, 0.07, 0.1, 0.34)
+scale = Vector2(0.052, 0.052)
+texture = ExtResource("2_base")
+offset = Vector2(0, -756)
+
+[node name="ShadowHeadSprite" type="Sprite2D" parent="Visuals/ShadowRoot"]
+texture_filter = 4
+modulate = Color(0.05, 0.07, 0.1, 0.24)
+position = Vector2(0, -42)
+scale = Vector2(0.125, 0.125)
+texture = ExtResource("3_head")
+offset = Vector2(0, -283)
+hframes = 8
+frame = 4
+
+[node name="BaseSprite" type="Sprite2D" parent="Visuals"]
+texture_filter = 4
+scale = Vector2(0.052, 0.052)
+texture = ExtResource("2_base")
+offset = Vector2(0, -756)
+
+[node name="HeadSprite" type="Sprite2D" parent="Visuals"]
+texture_filter = 4
+position = Vector2(0, -42)
+scale = Vector2(0.125, 0.125)
+texture = ExtResource("3_head")
+offset = Vector2(0, -283)
+hframes = 8
+frame = 4
+
+[node name="ArcsSprite" type="Sprite2D" parent="Visuals"]
+texture_filter = 4
+material = SubResource("CanvasItemMaterial_arcs_add")
+modulate = Color(0.8, 0.95, 1, 0.65)
+position = Vector2(0, -94)
+scale = Vector2(0.095, 0.095)
+texture = ExtResource("4_arcs")
+hframes = 4
+
+[node name="CoilLight" type="PointLight2D" parent="Visuals"]
+position = Vector2(0, -96)
+color = Color(0.35, 0.9, 1, 1)
+energy = 0.25
+texture = SubResource("GradientTexture2D_tesla_light")
+texture_scale = 1.6
+
+[node name="Muzzle" type="Marker2D" parent="Visuals"]
+position = Vector2(0, -108)
+
+[node name="RangeArea" type="Area2D" parent="."]
+monitorable = false
+
+[node name="RangeShape" type="CollisionShape2D" parent="RangeArea"]
+shape = SubResource("CircleShape2D_range")

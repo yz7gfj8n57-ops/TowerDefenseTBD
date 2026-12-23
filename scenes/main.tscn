@@ -1,0 +1,106 @@
+[gd_scene format=3 uid="uid://dvtdcansqxfq"]
+
+[ext_resource type="Script" uid="uid://juxf8vwg4xba" path="res://scripts/main.gd" id="1_o5qli"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="2_hud"]
+[ext_resource type="Script" uid="uid://opsxf5iu24rd" path="res://scripts/audio_manager.gd" id="3_audio"]
+[ext_resource type="PackedScene" path="res://scenes/deco_prop.tscn" id="4_deco"]
+
+[sub_resource type="Curve2D" id="Curve2D_sgp6g"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -60, 66, 0, 0, 0, 0, 345.39307, 376.8725, 0, 0, 0, 0, 746.5188, 692.9262, 0, 0, 0, 0, 887.33954, 1470.1074, 0, 0, 0, 0, 1471.959, 1454.5638, 0, 0, 0, 0, 1689.5911, 744.7383, 0, 0, 0, 0, 2287.0125, 423.50336, 0, 0, 0, 0, 2875.8992, 1843.1544)
+}
+point_count = 8
+
+[node name="Main" type="Node2D" unique_id=109531395]
+script = ExtResource("1_o5qli")
+
+[node name="GroundLayer" type="TileMapLayer" parent="." unique_id=1576667144]
+z_index = -30
+texture_filter = 4
+scale = Vector2(0.125, 0.125)
+
+[node name="EnemyPath" type="Path2D" parent="." unique_id=1715998150]
+position = Vector2(-33.146217, 42.90015)
+scale = Vector2(0.44756302, 0.3499977)
+curve = SubResource("Curve2D_sgp6g")
+
+[node name="WorldYSort" type="Node2D" parent="." unique_id=1829973145]
+y_sort_enabled = true
+
+[node name="DecoBush_TL" parent="WorldYSort" unique_id=838907621 instance=ExtResource("4_deco")]
+position = Vector2(46, 212)
+prop_type = 4
+prop_scale_multiplier = 0.9
+
+[node name="DecoLantern_Entry" parent="WorldYSort" unique_id=1850574718 instance=ExtResource("4_deco")]
+position = Vector2(204, 146)
+
+[node name="DecoBush_TC" parent="WorldYSort" unique_id=1258430922 instance=ExtResource("4_deco")]
+position = Vector2(468, 152)
+prop_type = 4
+prop_scale_multiplier = 0.85
+
+[node name="DecoValve_TC" parent="WorldYSort" unique_id=15594531 instance=ExtResource("4_deco")]
+position = Vector2(540, 148)
+prop_type = 2
+prop_scale_multiplier = 0.95
+
+[node name="DecoTank_TC" parent="WorldYSort" unique_id=941506271 instance=ExtResource("4_deco")]
+position = Vector2(610, 152)
+prop_type = 5
+prop_scale_multiplier = 0.95
+
+[node name="DecoBush_BL" parent="WorldYSort" unique_id=1607683452 instance=ExtResource("4_deco")]
+position = Vector2(66, 468)
+prop_type = 4
+prop_scale_multiplier = 0.9
+flip_prop_h = true
+
+[node name="DecoGear_BL" parent="WorldYSort" unique_id=2141387259 instance=ExtResource("4_deco")]
+position = Vector2(126, 548)
+prop_type = 1
+prop_scale_multiplier = 0.95
+
+[node name="DecoCrates_BL" parent="WorldYSort" unique_id=1904871435 instance=ExtResource("4_deco")]
+position = Vector2(216, 586)
+prop_type = 3
+prop_scale_multiplier = 0.9
+
+[node name="DecoLantern_Bottom" parent="WorldYSort" unique_id=325683770 instance=ExtResource("4_deco")]
+position = Vector2(500, 672)
+
+[node name="DecoBush_BC" parent="WorldYSort" unique_id=418548490 instance=ExtResource("4_deco")]
+position = Vector2(746, 678)
+prop_type = 4
+prop_scale_multiplier = 0.85
+flip_prop_h = true
+
+[node name="DecoTank_R" parent="WorldYSort" unique_id=1393200390 instance=ExtResource("4_deco")]
+position = Vector2(890, 654)
+prop_type = 5
+prop_scale_multiplier = 0.92
+
+[node name="DecoValve_R" parent="WorldYSort" unique_id=1552975396 instance=ExtResource("4_deco")]
+position = Vector2(962, 660)
+prop_type = 2
+prop_scale_multiplier = 0.9
+flip_prop_h = true
+
+[node name="DecoLantern_TR" parent="WorldYSort" unique_id=1819232413 instance=ExtResource("4_deco")]
+position = Vector2(1078, 134)
+
+[node name="DecoGear_TR" parent="WorldYSort" unique_id=596289562 instance=ExtResource("4_deco")]
+position = Vector2(1214, 158)
+prop_type = 1
+prop_scale_multiplier = 0.88
+flip_prop_h = true
+
+[node name="DecoCrates_TR" parent="WorldYSort" unique_id=773276417 instance=ExtResource("4_deco")]
+position = Vector2(1224, 246)
+prop_type = 3
+prop_scale_multiplier = 0.92
+
+[node name="AudioManager" type="Node" parent="." unique_id=659093313]
+script = ExtResource("3_audio")
+
+[node name="HUD" parent="." unique_id=1750160257 instance=ExtResource("2_hud")]

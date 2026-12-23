@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemy_25d.gd" id="1_enemy25d"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy_clockwork_walk.png" id="2_clockwork"]
+
+[node name="Enemy25D" type="PathFollow3D"]
+rotation_mode = 0
+loop = false
+script = ExtResource("1_enemy25d")
+
+[node name="Sprite3D" type="Sprite3D" parent="."]
+offset = Vector2(0, 408)
+pixel_size = 0.0009
+texture_filter = 4
+texture = ExtResource("2_clockwork")
+hframes = 4

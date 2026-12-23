@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/deco_prop.gd" id="1_deco"]
+[ext_resource type="Texture2D" path="res://assets/sprites/deko-props.png" id="2_props"]
+
+[sub_resource type="Gradient" id="Gradient_lantern_light"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 0.82, 0.45, 0.3, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_lantern_light"]
+gradient = SubResource("Gradient_lantern_light")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[node name="DecoProp" type="Node2D"]
+script = ExtResource("1_deco")
+
+[node name="ShadowSprite" type="Sprite2D" parent="."]
+z_index = -1
+texture_filter = 4
+modulate = Color(0.05, 0.07, 0.1, 0.3)
+position = Vector2(4, 3)
+scale = Vector2(0.15, 0.057)
+skew = 0.52
+texture = ExtResource("2_props")
+offset = Vector2(0, -330)
+region_enabled = true
+region_rect = Rect2(94, 408, 216, 684)
+
+[node name="MainSprite" type="Sprite2D" parent="."]
+texture_filter = 4
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("2_props")
+offset = Vector2(0, -330)
+region_enabled = true
+region_rect = Rect2(94, 408, 216, 684)
+
+[node name="LanternLight" type="PointLight2D" parent="."]
+position = Vector2(0, -88)
+color = Color(1, 0.76, 0.38, 1)
+energy = 0.28
+texture = SubResource("GradientTexture2D_lantern_light")
+texture_scale = 1.4

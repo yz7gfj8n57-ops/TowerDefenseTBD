@@ -1,0 +1,72 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/main_25d.gd" id="1_main25d"]
+[ext_resource type="PackedScene" path="res://assets/models/steampunk_board.glb" id="2_board"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="3_hud"]
+[ext_resource type="Script" path="res://scripts/audio_manager.gd" id="4_audio"]
+
+[sub_resource type="Environment" id="Environment_steampunk"]
+background_mode = 1
+background_color = Color(0.055, 0.072, 0.1, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.28, 0.32, 0.4, 1)
+ambient_light_energy = 0.68
+tonemap_mode = 3
+tonemap_exposure = 1.06
+glow_enabled = true
+glow_levels/1 = 0.2
+glow_levels/2 = 0.8
+glow_levels/3 = 0.6
+glow_levels/4 = 0.2
+glow_levels/5 = 0.0
+glow_intensity = 0.52
+glow_strength = 0.82
+glow_bloom = 0.05
+glow_blend_mode = 0
+glow_hdr_threshold = 1.18
+glow_hdr_scale = 1.6
+
+[node name="Main25D" type="Node3D"]
+script = ExtResource("1_main25d")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_steampunk")
+
+[node name="SunKeyLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.829038, -0.428301, 0.359624, 0, 0.642788, 0.766044, -0.559193, -0.63508, 0.532895, 0, 12, 0)
+light_color = Color(1, 0.94, 0.84, 1)
+light_energy = 1.42
+shadow_enabled = true
+shadow_bias = 0.04
+shadow_normal_bias = 1.4
+shadow_opacity = 0.66
+shadow_blur = 1.6
+directional_shadow_mode = 0
+directional_shadow_max_distance = 32.0
+
+[node name="CoolFillLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.819152, 0.32899, -0.470062, 0, 0.819152, 0.573576, 0.573576, 0.469846, -0.67101, 0, 8, 0)
+light_color = Color(0.56, 0.7, 0.9, 1)
+light_energy = 0.36
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.681998, 0.731354, 0, -0.731354, 0.681998, 0, 11.45, 11.2)
+current = true
+fov = 34.5
+near = 0.2
+far = 80.0
+
+[node name="DioramaBoard" parent="." instance=ExtResource("2_board")]
+
+[node name="EnemyPath3D" type="Path3D" parent="."]
+
+[node name="Props3D" type="Node3D" parent="."]
+
+[node name="Towers3D" type="Node3D" parent="."]
+
+[node name="Effects3D" type="Node3D" parent="."]
+
+[node name="AudioManager" type="Node" parent="."]
+script = ExtResource("4_audio")
+
+[node name="HUD" parent="." instance=ExtResource("3_hud")]

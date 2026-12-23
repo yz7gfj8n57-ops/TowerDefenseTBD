@@ -1,0 +1,205 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/hud.gd" id="1_hud"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_topbar"]
+bg_color = Color(0.08, 0.1, 0.14, 0.84)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.32, 0.38, 0.48, 0.92)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card"]
+bg_color = Color(0.09, 0.11, 0.16, 0.96)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.45, 0.52, 0.65, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_hud")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="SafeAreaMargin" type="MarginContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 16
+
+[node name="LayoutRoot" type="Control" parent="Root/SafeAreaMargin"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="TopBar" type="PanelContainer" parent="Root/SafeAreaMargin/LayoutRoot"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 70.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_topbar")
+
+[node name="MarginContainer" type="MarginContainer" parent="Root/SafeAreaMargin/LayoutRoot/TopBar"]
+layout_mode = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 8
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Root/SafeAreaMargin/LayoutRoot/TopBar/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 28
+
+[node name="GoldLabel" type="Label" parent="Root/SafeAreaMargin/LayoutRoot/TopBar/MarginContainer/HBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Gold: 100"
+vertical_alignment = 1
+
+[node name="BaseHPLabel" type="Label" parent="Root/SafeAreaMargin/LayoutRoot/TopBar/MarginContainer/HBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Basis-HP: 100"
+vertical_alignment = 1
+
+[node name="WaveLabel" type="Label" parent="Root/SafeAreaMargin/LayoutRoot/TopBar/MarginContainer/HBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Welle: 0"
+vertical_alignment = 1
+
+[node name="Spacer" type="Control" parent="Root/SafeAreaMargin/LayoutRoot/TopBar/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="NextWaveButton" type="Button" parent="Root/SafeAreaMargin/LayoutRoot/TopBar/MarginContainer/HBoxContainer"]
+custom_minimum_size = Vector2(210, 52)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 20
+text = "Nächste Welle"
+
+[node name="BuildBar" type="PanelContainer" parent="Root/SafeAreaMargin/LayoutRoot"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -72.0
+offset_right = 280.0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_topbar")
+
+[node name="MarginContainer" type="MarginContainer" parent="Root/SafeAreaMargin/LayoutRoot/BuildBar"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 8
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Root/SafeAreaMargin/LayoutRoot/BuildBar/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="TowerButton" type="Button" parent="Root/SafeAreaMargin/LayoutRoot/BuildBar/MarginContainer/HBoxContainer"]
+custom_minimum_size = Vector2(250, 54)
+layout_mode = 2
+focus_mode = 0
+toggle_mode = true
+theme_override_font_sizes/font_size = 20
+text = "Basic Tower (50G)"
+
+[node name="ConfirmBuildButton" type="Button" parent="Root/SafeAreaMargin/LayoutRoot/BuildBar/MarginContainer/HBoxContainer"]
+visible = false
+custom_minimum_size = Vector2(132, 54)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 20
+text = "Bauen"
+
+[node name="CancelBuildButton" type="Button" parent="Root/SafeAreaMargin/LayoutRoot/BuildBar/MarginContainer/HBoxContainer"]
+visible = false
+custom_minimum_size = Vector2(156, 54)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 20
+text = "Abbrechen"
+
+[node name="GameOverOverlay" type="ColorRect" parent="Root"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.05, 0.08, 0.74)
+
+[node name="CenterContainer" type="CenterContainer" parent="Root/GameOverOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Card" type="PanelContainer" parent="Root/GameOverOverlay/CenterContainer"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="MarginContainer" type="MarginContainer" parent="Root/GameOverOverlay/CenterContainer/Card"]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 28
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 28
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Root/GameOverOverlay/CenterContainer/Card/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="Root/GameOverOverlay/CenterContainer/Card/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.38, 0.34, 1)
+theme_override_font_sizes/font_size = 40
+text = "GAME OVER"
+horizontal_alignment = 1
+
+[node name="SummaryLabel" type="Label" parent="Root/GameOverOverlay/CenterContainer/Card/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Erreichte Welle: 0"
+horizontal_alignment = 1
+
+[node name="RestartButton" type="Button" parent="Root/GameOverOverlay/CenterContainer/Card/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(220, 56)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+theme_override_font_sizes/font_size = 22
+text = "Neustart"

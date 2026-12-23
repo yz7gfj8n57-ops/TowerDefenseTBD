@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/enemy_25d.tscn" id="1_base25d"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy_sprinter_sidewalk.png" id="2_side"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy_sprinter_front.png" id="3_front"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy_sprinter_back.png" id="4_back"]
+
+[node name="EnemySprinter25D" instance=ExtResource("1_base25d")]
+speed = 250.0
+max_hp = 20
+hp = 20
+reward = 18
+walk_fps = 13.0
+sprite_pixel_size = 0.00085
+sprite_foot_offset_px = Vector2(0, 396)
+shadow_radius_x = 0.30
+shadow_radius_z = 0.22
+walk_side_texture = ExtResource("2_side")
+walk_front_texture = ExtResource("3_front")
+walk_back_texture = ExtResource("4_back")
+
+[node name="Sprite3D" parent="." index="0"]
+offset = Vector2(0, 396)
+pixel_size = 0.00085
+texture = ExtResource("2_side")

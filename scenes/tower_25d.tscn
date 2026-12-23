@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/tower_25d.gd" id="1_tower25d"]
+[ext_resource type="Texture2D" path="res://assets/sprites/tower_tesla_base.png" id="2_base"]
+[ext_resource type="Texture2D" path="res://assets/sprites/tower_tesla_head_8dir_sheet.png" id="3_head"]
+[ext_resource type="Texture2D" path="res://assets/sprites/tower_tesla_arcs_sheet.png" id="4_arcs"]
+
+[node name="Tower25D" type="Node3D"]
+script = ExtResource("1_tower25d")
+
+[node name="Visuals" type="Node3D" parent="."]
+
+[node name="BaseSprite" type="Sprite3D" parent="Visuals"]
+offset = Vector2(0, 756)
+pixel_size = 0.00052
+texture_filter = 4
+texture = ExtResource("2_base")
+
+[node name="HeadSprite" type="Sprite3D" parent="Visuals"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 0)
+offset = Vector2(0, 283)
+pixel_size = 0.00125
+texture_filter = 4
+texture = ExtResource("3_head")
+hframes = 8
+frame = 4
+
+[node name="ArcsSprite" type="Sprite3D" parent="Visuals"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.98, 0.06)
+pixel_size = 0.00095
+texture_filter = 4
+texture = ExtResource("4_arcs")
+hframes = 4
+
+[node name="CoilLight" type="OmniLight3D" parent="Visuals"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+light_color = Color(0.35, 0.92, 1, 1)
+light_energy = 0.75
+omni_range = 2.4
+omni_attenuation = 1.6
+
+[node name="Muzzle" type="Marker3D" parent="Visuals"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.08, 0)
