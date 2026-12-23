@@ -10,6 +10,15 @@ const PROP_SCENES: Dictionary = {
 	DecoProp.PropType.PRESSURE_TANK: "res://assets/models/props/prop_pressure_tank.glb",
 }
 
+const PROP_SHADOW_RADII: Dictionary = {
+	DecoProp.PropType.GAS_LANTERN: Vector2(0.28, 0.24),
+	DecoProp.PropType.RUSTED_GEAR: Vector2(0.46, 0.34),
+	DecoProp.PropType.STEAM_VALVE: Vector2(0.36, 0.30),
+	DecoProp.PropType.CRATE_STACK: Vector2(0.50, 0.38),
+	DecoProp.PropType.MOSS_BUSH: Vector2(0.48, 0.42),
+	DecoProp.PropType.PRESSURE_TANK: Vector2(0.34, 0.32),
+}
+
 @export var prop_type: DecoProp.PropType = DecoProp.PropType.GAS_LANTERN
 @export var prop_scale_multiplier: float = 1.0
 @export var yaw_degrees: float = 0.0
@@ -50,7 +59,16 @@ func _rebuild_visuals() -> void:
 				_model_instance.name = "Model"
 				_model_instance.scale = Vector3.ONE * prop_scale_multiplier
 				_model_instance.rotation_degrees = Vector3(0.0, yaw_degrees, 0.0)
+				_polish_prop_materials(_model_instance)
 				add_child(_model_instance)
+
+	var shadow_r: Vector2 = PROP_SHADOW_RADII.get(prop_type, Vector2(0.36, 0.32)) as Vector2
+	var contact: MeshInstance3D = Fx25D.create_contact_shadow(
+		shadow_r.x * prop_scale_multiplier,
+		shadow_r.y * prop_scale_multiplier,
+		0.76
+	)
+	add_child(contact)
 
 	if prop_type == DecoProp.PropType.GAS_LANTERN:
 		_lantern_light = OmniLight3D.new()
@@ -67,3 +85,21 @@ func _rebuild_visuals() -> void:
 		var vent_y: float = (0.68 if prop_type == DecoProp.PropType.STEAM_VALVE else 0.78) * prop_scale_multiplier
 		vent.position = Vector3(0.04 * prop_scale_multiplier, vent_y, 0.0)
 		add_child(vent)
+
+func _polish_prop_materials(root_node: Node) -> void:
+	for child: Node in root_node.get_children():
+		if child is MeshInstance3D:
+			var mi: MeshInstance3D = child as MeshInstance3D
+			var is_foliage: bool = mi.name.contains("Foliage") or mi.name.contains("Moss")
+			if mi.mesh != null:
+				for surf_idx: int in range(mi.mesh.get_surface_count()):
+					var mat: Material = mi.get_active_material(surf_idx)
+					if mat is StandardMaterial3D:
+						var sm: StandardMaterial3D = mat as StandardMaterial3D
+						sm.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+						if is_foliage:
+							sm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+							sm.alpha_scissor_threshold = 0.40
+							sm.cull_mode = BaseMaterial3D.CULL_DISABLED
+							sm.vertex_color_use_as_albedo = true
+		_polish_prop_materials(child)

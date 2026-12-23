@@ -10,6 +10,15 @@ const SPRINTER_25D_SCENE: PackedScene = preload("res://scenes/enemy_sprinter_25d
 const TOWER_25D_SCENE: PackedScene = preload("res://scenes/tower_25d.tscn")
 const DECO_PROP_3D_SCENE: PackedScene = preload("res://scenes/deco_prop_3d.tscn")
 const HUD_SCENE: PackedScene = preload("res://scenes/hud.tscn")
+const TERRAIN_SHADER: Shader = preload("res://shaders/terrain_ground.gdshader")
+const ROAD_STONE_SHADER: Shader = preload("res://shaders/road_stone.gdshader")
+const GROUND_ALBEDO_PATH: String = "res://assets/textures_3d/ground_seamless_albedo.png"
+const GROUND_NORMAL_PATH: String = "res://assets/textures_3d/ground_seamless_normal.png"
+const GROUND_ROUGH_PATH: String = "res://assets/textures_3d/ground_seamless_roughness.png"
+const PLAYFIELD_AO_PATH: String = "res://assets/textures_3d/playfield_ao.png"
+const ROAD_ALBEDO_PATH: String = "res://assets/textures_3d/road_stone_albedo.png"
+const ROAD_NORMAL_PATH: String = "res://assets/textures_3d/road_stone_normal.png"
+const ROAD_ROUGH_PATH: String = "res://assets/textures_3d/road_stone_roughness.png"
 
 # Exact 15 DecoProp placements mirrored from scenes/main.tscn
 const DECO_LAYOUT: Array[Dictionary] = [
@@ -46,6 +55,7 @@ const DECO_LAYOUT: Array[Dictionary] = [
 @export var touch_hold_place_delay: float = 0.25
 
 @onready var camera_3d: Camera3D = $Camera3D
+@onready var diorama_board: Node3D = get_node_or_null("DioramaBoard") as Node3D
 @onready var enemy_path_3d: Path3D = $EnemyPath3D
 @onready var props_root: Node3D = $Props3D
 @onready var towers_root: Node3D = $Towers3D
@@ -83,8 +93,10 @@ func _ready() -> void:
 	if default_tower_data == null:
 		default_tower_data = TowerData.new()
 
+	_apply_diorama_material_upgrades()
 	_setup_path_3d()
 	_setup_deco_props_3d()
+	_setup_portal_steam()
 	_setup_audio_manager()
 	_setup_tower_ghost()
 	_setup_hud()
@@ -92,6 +104,65 @@ func _ready() -> void:
 	gold_changed.emit(gold)
 	base_hp_changed.emit(base_hp)
 	wave_changed.emit(current_wave)
+
+func _apply_diorama_material_upgrades() -> void:
+	if diorama_board == null:
+		return
+
+	var terrain_mat: ShaderMaterial = null
+	if ResourceLoader.exists(GROUND_ALBEDO_PATH):
+		terrain_mat = ShaderMaterial.new()
+		terrain_mat.shader = TERRAIN_SHADER
+		terrain_mat.set_shader_parameter("albedo_tex", load(GROUND_ALBEDO_PATH))
+		if ResourceLoader.exists(GROUND_NORMAL_PATH):
+			terrain_mat.set_shader_parameter("normal_tex", load(GROUND_NORMAL_PATH))
+		if ResourceLoader.exists(GROUND_ROUGH_PATH):
+			terrain_mat.set_shader_parameter("roughness_tex", load(GROUND_ROUGH_PATH))
+		if ResourceLoader.exists(PLAYFIELD_AO_PATH):
+			terrain_mat.set_shader_parameter("playfield_ao_tex", load(PLAYFIELD_AO_PATH))
+
+	var road_mat: ShaderMaterial = null
+	if ResourceLoader.exists(ROAD_ALBEDO_PATH):
+		road_mat = ShaderMaterial.new()
+		road_mat.shader = ROAD_STONE_SHADER
+		road_mat.set_shader_parameter("albedo_tex", load(ROAD_ALBEDO_PATH))
+		if ResourceLoader.exists(ROAD_NORMAL_PATH):
+			road_mat.set_shader_parameter("normal_tex", load(ROAD_NORMAL_PATH))
+		if ResourceLoader.exists(ROAD_ROUGH_PATH):
+			road_mat.set_shader_parameter("roughness_tex", load(ROAD_ROUGH_PATH))
+
+	for mi: MeshInstance3D in _collect_mesh_instances(diorama_board):
+		if (mi.name == "TurfDeck" or mi.name == "SurroundingTerrain") and terrain_mat != null:
+			mi.material_override = terrain_mat
+		elif mi.name == "PathRoad" and road_mat != null:
+			mi.material_override = road_mat
+		else:
+			if mi.name == "MeadowGrassCards":
+				mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			_enable_anisotropy_on_mesh(mi)
+
+func _collect_mesh_instances(root_node: Node) -> Array[MeshInstance3D]:
+	var out: Array[MeshInstance3D] = []
+	for child: Node in root_node.get_children():
+		if child is MeshInstance3D:
+			out.append(child as MeshInstance3D)
+		out.append_array(_collect_mesh_instances(child))
+	return out
+
+func _enable_anisotropy_on_mesh(mi: MeshInstance3D) -> void:
+	if mi == null or mi.mesh == null:
+		return
+	var is_foliage_card: bool = mi.name.contains("Foliage") or mi.name.contains("GrassCards") or mi.name.contains("Moss")
+	for surf_idx: int in range(mi.mesh.get_surface_count()):
+		var mat: Material = mi.get_active_material(surf_idx)
+		if mat is StandardMaterial3D:
+			var sm: StandardMaterial3D = mat as StandardMaterial3D
+			sm.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+			if is_foliage_card:
+				sm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+				sm.alpha_scissor_threshold = 0.40
+				sm.cull_mode = BaseMaterial3D.CULL_DISABLED
+				sm.vertex_color_use_as_albedo = true
 
 func _setup_path_3d() -> void:
 	_path_world_points_2d = BoardProjection.get_enemy_path_points_2d()
@@ -115,6 +186,15 @@ func _setup_deco_props_3d() -> void:
 			float(item["yaw"])
 		)
 		props_root.add_child(prop)
+
+func _setup_portal_steam() -> void:
+	if get_node_or_null("EntryPortalSteam") != null:
+		return
+	var steam: GPUParticles3D = Fx25D.create_steam_vent()
+	steam.name = "EntryPortalSteam"
+	steam.position = Vector3(-6.48, 0.62, -2.62)
+	steam.amount = 14
+	add_child(steam)
 
 func _setup_audio_manager() -> void:
 	_audio_manager = get_node_or_null("AudioManager") as AudioManager
